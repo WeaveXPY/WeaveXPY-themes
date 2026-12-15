@@ -202,6 +202,10 @@ input[type="submit"]:hover,
   color: #ffffff;
 }
 
+button:focus {
+  outline: none;
+}
+
 button:disabled,
 input:disabled,
 .btn:disabled {

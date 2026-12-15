@@ -30,6 +30,10 @@
   color-scheme: dark;
 }
 
+button:focus {
+  outline: none;
+}
+
 /* Reset e Base */
 *,
 *::before,
