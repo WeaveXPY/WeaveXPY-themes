@@ -1,0 +1,421 @@
+/* ==========================================================================
+   LimeOcean 2005 Dark — Tema Dark Clássico (Estética Java Swing + XP Dark)
+   Versão escura inspirada na interface clássica do LimeWire 4
+   ========================================================================== */
+
+:root {
+  /* Barra de Título (XP Luna Royal Blue Escuro) */
+  --xp-title-top: #1a66cc;
+  --xp-title-mid: #0d3b8c;
+  --xp-title-bot: #082661;
+  --xp-border: #051842;
+
+  /* Superfícies e Fundos (Grafite Quente / Swing Dark) */
+  --swing-bg: #23221f;
+  --swing-panel: #2b2a26;
+  --swing-surface: #181a1f;
+  --swing-stripe: #1e2430;
+
+  /* Acentos Java Ocean & Filtros */
+  --ocean-border: #485b6e;
+  --ocean-btn-top: #3a4552;
+  --ocean-btn-bot: #252d36;
+  --ocean-select: #2557a7;
+
+  /* Cabeçalhos Dourados/Âmbar dos Filtros (Media, Artist, Album) */
+  --filter-gold-top: #8f6d14;
+  --filter-gold-mid: #6e520a;
+  --filter-gold-bot: #523b04;
+
+  /* Textos */
+  --text-primary: #eaeaea;
+  --text-secondary: #b8b6ad;
+  --text-muted: #7e7c73;
+  --text-inverse: #ffffff;
+
+  color-scheme: dark;
+}
+
+/* Reset e Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #141413;
+  color: var(--text-primary);
+  font-family: "Tahoma", "Verdana", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+  padding: 16px;
+}
+
+/* Janela Principal estilo XP Luna Dark */
+.window {
+  background-color: var(--swing-bg);
+  border: 2px solid var(--xp-title-mid);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+/* Barra de Título Azul Clássica do XP */
+h1 {
+  background: linear-gradient(
+    to bottom,
+    var(--xp-title-top) 0%,
+    var(--xp-title-mid) 15%,
+    var(--xp-title-mid) 85%,
+    var(--xp-title-bot) 100%
+  );
+  border-bottom: 1px solid var(--xp-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: var(--text-inverse);
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  padding: 5px 10px;
+  text-shadow: 1px 1px 2px #020b24;
+}
+
+/* Barra de Menu Superior (File, View, Tools...) */
+.menu-bar {
+  background-color: var(--swing-bg);
+  border-bottom: 1px solid #141311;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  display: flex;
+  gap: 12px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.menu-bar span:first-letter {
+  text-decoration: underline;
+}
+
+/* Cabeçalhos de Seção / Painéis Âmbar (Media, Artist, Album) */
+h2,
+.filter-header {
+  background: linear-gradient(
+    to bottom,
+    var(--filter-gold-top) 0%,
+    var(--filter-gold-mid) 50%,
+    var(--filter-gold-bot) 100%
+  );
+  border: 1px solid #a67f17;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 140, 0.25);
+  color: #fff5cc;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 14px 0 6px 0;
+  padding: 3px 8px;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+h3 {
+  color: #7eb2e6;
+  font-size: 12.5px;
+  font-weight: bold;
+  margin: 12px 0 6px 0;
+}
+
+p {
+  margin: 0 0 10px 0;
+}
+
+a {
+  color: #66a3ff;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #99c2ff;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #141311;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  margin: 12px 0;
+}
+
+/* Botões estilo Java Swing Ocean Dark */
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(
+    to bottom,
+    var(--ocean-btn-top) 0%,
+    #2f3842 45%,
+    var(--ocean-btn-bot) 100%
+  );
+  border: 1px solid var(--ocean-border);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover {
+  background: linear-gradient(
+    to bottom,
+    #455363 0%,
+    #364250 45%,
+    #2b3540 100%
+  );
+  border-color: #6b89a8;
+  box-shadow: inset 0 0 0 1px rgba(135, 178, 224, 0.25);
+  color: #ffffff;
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+.btn:active {
+  background: linear-gradient(to bottom, #1e252d 0%, #2a333e 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* Botão Primário / Destaque (Verde PRO Clássico) */
+button.primary,
+input[type="submit"],
+.btn-primary {
+  background: linear-gradient(
+    to bottom,
+    #38a14c 0%,
+    #287d38 50%,
+    #1e612b 100%
+  );
+  border-color: #46bd5d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+button.primary:hover,
+input[type="submit"]:hover,
+.btn-primary:hover {
+  background: linear-gradient(
+    to bottom,
+    #42b558 0%,
+    #2f8f41 50%,
+    #237032 100%
+  );
+  border-color: #69db7c;
+}
+
+button:disabled,
+input:disabled,
+.btn:disabled {
+  background: #1d1c19;
+  border-color: #363530;
+  box-shadow: none;
+  color: #5e5d56;
+  cursor: not-allowed;
+  text-shadow: none;
+}
+
+/* Campos de Formulário e Listboxes */
+label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  background-color: var(--swing-surface);
+  border: 1px solid var(--ocean-border);
+  border-top-color: #101216;
+  border-radius: 0;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #5c9ce6;
+  outline: 1px solid rgba(92, 156, 230, 0.35);
+}
+
+/* Painéis Laterais / Fieldsets (Caixas de Filtro) */
+fieldset,
+.card {
+  background-color: var(--swing-surface);
+  border: 1px solid var(--ocean-border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  margin: 0 0 12px 0;
+  padding: 8px 10px;
+}
+
+legend {
+  background: linear-gradient(
+    to bottom,
+    var(--filter-gold-top) 0%,
+    var(--filter-gold-mid) 50%,
+    var(--filter-gold-bot) 100%
+  );
+  border: 1px solid #a67f17;
+  color: #fff5cc;
+  font-size: 11.5px;
+  font-weight: bold;
+  padding: 1px 8px;
+}
+
+/* Abas Principais (Search, Monitor, Library) */
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid var(--ocean-border);
+  margin-bottom: 10px;
+  padding: 4px 6px 0 6px;
+  background-color: var(--swing-bg);
+}
+
+.tab-item {
+  background: linear-gradient(to bottom, #2f2e29 0%, #21201c 100%);
+  border: 1px solid var(--ocean-border);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 5px 12px;
+  margin-bottom: -1px;
+}
+
+.tab-item.active {
+  background: linear-gradient(to bottom, #3b4654 0%, #28303a 100%);
+  border-bottom: 1px solid #28303a;
+  color: #ffffff;
+  font-weight: bold;
+  padding-top: 6px;
+}
+
+/* Sub-aba azul ativa (estilo aba "music (86)") */
+.tab-sub-active {
+  background: linear-gradient(to bottom, #3b73a8 0%, #244b70 100%);
+  border: 1px solid #5390c9;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 2px 8px;
+  font-size: 11.5px;
+}
+
+/* Tabelas de Resultados (Listas Listradas Azul-Escuro) */
+table {
+  width: 100%;
+  background-color: var(--swing-surface);
+  border: 1px solid var(--ocean-border);
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+th {
+  background: linear-gradient(to bottom, #333942 0%, #24282f 100%);
+  border-right: 1px solid #3f4752;
+  border-bottom: 1px solid var(--ocean-border);
+  color: var(--text-primary);
+  font-weight: normal;
+  padding: 3px 6px;
+  text-align: left;
+}
+
+td {
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+tr:nth-child(even) td {
+  background-color: var(--swing-stripe);
+}
+
+tr:hover td {
+  background-color: var(--ocean-select);
+  color: var(--text-inverse);
+}
+
+/* Tooltip clássico amarelado (versão dark) */
+.tooltip-classic {
+  background-color: #363322;
+  border: 1px solid #b5a65c;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  color: #fff8d6;
+  font-size: 11.5px;
+  padding: 2px 5px;
+}
+
+/* Barra de Status Inferior (Conexão + Mini Player) */
+.status-bar {
+  background-color: var(--swing-bg);
+  border-top: 1px solid #141311;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding: 4px 8px;
+}
+
+/* Listas e Código */
+ul,
+ol {
+  margin: 0 0 12px 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 3px;
+}
+
+pre,
+code {
+  background-color: #121417;
+  border: 1px solid var(--ocean-border);
+  color: #dce3ec;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 12px;
+}
+
+code {
+  padding: 1px 4px;
+}
+
+pre {
+  padding: 8px;
+  overflow-x: auto;
+}

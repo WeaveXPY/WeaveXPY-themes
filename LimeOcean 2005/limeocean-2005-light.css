@@ -1,0 +1,389 @@
+/* ==========================================================================
+   LimeOcean 2005 — Tema Clássico (Estética Java Swing Ocean + Windows XP)
+   Inspirado na interface clássica do LimeWire 4
+   ========================================================================== */
+
+:root {
+  /* Fundos e Superfícies */
+  --xp-title-top: #0997ff;
+  --xp-title-mid: #0053ee;
+  --xp-title-bot: #003dd9;
+  --xp-border: #001ea0;
+
+  --swing-bg: #ece9d8;
+  --swing-panel: #f5f4ea;
+  --swing-surface: #ffffff;
+  --swing-stripe: #edf3fe;
+
+  /* Acentos Java Ocean & Filtros */
+  --ocean-border: #7a98af;
+  --ocean-btn-top: #ffffff;
+  --ocean-btn-bot: #d5e2f2;
+  --ocean-select: #316ac5;
+
+  --filter-gold-top: #fff2a6;
+  --filter-gold-mid: #ffd43b;
+  --filter-gold-bot: #f5b800;
+
+  /* Textos */
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #666666;
+  --text-inverse: #ffffff;
+
+  color-scheme: light;
+}
+
+/* Reset e Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #d4d0c8;
+  color: var(--text-primary);
+  font-family: "Tahoma", "Verdana", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+  padding: 16px;
+}
+
+/* Janela Principal estilo XP Luna */
+.window {
+  background-color: var(--swing-bg);
+  border: 2px solid var(--xp-title-mid);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+/* Barra de Título Azul Clássica do XP */
+h1 {
+  background: linear-gradient(
+    to bottom,
+    var(--xp-title-top) 0%,
+    var(--xp-title-mid) 15%,
+    var(--xp-title-mid) 85%,
+    var(--xp-title-bot) 100%
+  );
+  border-bottom: 1px solid var(--xp-border);
+  color: var(--text-inverse);
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  padding: 5px 10px;
+  text-shadow: 1px 1px 1px #00136b;
+}
+
+/* Barra de Menu Superior (File, View, Tools...) */
+.menu-bar {
+  background-color: var(--swing-bg);
+  border-bottom: 1px solid #aca899;
+  display: flex;
+  gap: 12px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.menu-bar span:first-letter {
+  text-decoration: underline;
+}
+
+/* Cabeçalhos de Seção / Painéis Amarelos (Media, Artist, Album) */
+h2,
+.filter-header {
+  background: linear-gradient(
+    to bottom,
+    var(--filter-gold-top) 0%,
+    var(--filter-gold-mid) 50%,
+    var(--filter-gold-bot) 100%
+  );
+  border: 1px solid #b58900;
+  color: #000000;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 14px 0 6px 0;
+  padding: 3px 8px;
+  text-align: center;
+}
+
+h3 {
+  color: #1f3f66;
+  font-size: 12.5px;
+  font-weight: bold;
+  margin: 12px 0 6px 0;
+}
+
+p {
+  margin: 0 0 10px 0;
+}
+
+a {
+  color: #0033cc;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #0066ff;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #aca899;
+  border-bottom: 1px solid #ffffff;
+  margin: 12px 0;
+}
+
+/* Botões estilo Java Swing Ocean */
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(
+    to bottom,
+    var(--ocean-btn-top) 0%,
+    #eef4fa 45%,
+    var(--ocean-btn-bot) 100%
+  );
+  border: 1px solid var(--ocean-border);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover {
+  border-color: #3b6ea5;
+  box-shadow: inset 0 0 0 1px #b8d3f2;
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+.btn:active {
+  background: linear-gradient(to bottom, #c5d7ec 0%, #e4edf7 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Botão Primário / Destaque (Estilo "Purchase LimeWire PRO" / Ação) */
+button.primary,
+input[type="submit"],
+.btn-primary {
+  background: linear-gradient(
+    to bottom,
+    #8ce99a 0%,
+    #40c057 50%,
+    #2f9e44 100%
+  );
+  border-color: #2b8a3e;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+button:disabled,
+input:disabled,
+.btn:disabled {
+  background: #e4e2d5;
+  border-color: #b8b4a4;
+  box-shadow: none;
+  color: #888888;
+  cursor: not-allowed;
+}
+
+/* Campos de Formulário e Listboxes */
+label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  background-color: var(--swing-surface);
+  border: 1px solid var(--ocean-border);
+  border-top-color: #4f6b82;
+  border-radius: 0;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ocean-select);
+  outline: 1px solid #99c1f1;
+}
+
+/* Painéis Laterais / Fieldsets (Caixas de Filtro) */
+fieldset,
+.card {
+  background-color: var(--swing-surface);
+  border: 1px solid var(--ocean-border);
+  box-shadow: 1px 1px 0 #ffffff;
+  margin: 0 0 12px 0;
+  padding: 8px 10px;
+}
+
+legend {
+  background: linear-gradient(
+    to bottom,
+    var(--filter-gold-top) 0%,
+    var(--filter-gold-mid) 50%,
+    var(--filter-gold-bot) 100%
+  );
+  border: 1px solid #b58900;
+  color: #000000;
+  font-size: 11.5px;
+  font-weight: bold;
+  padding: 1px 8px;
+}
+
+/* Abas Principais (Search, Monitor, Library) */
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid var(--ocean-border);
+  margin-bottom: 10px;
+  padding: 4px 6px 0 6px;
+  background-color: var(--swing-bg);
+}
+
+.tab-item {
+  background: linear-gradient(to bottom, #f4f4f0 0%, #dcd9ca 100%);
+  border: 1px solid var(--ocean-border);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 5px 12px;
+  margin-bottom: -1px;
+}
+
+.tab-item.active {
+  background: linear-gradient(to bottom, #ffffff 0%, #eef4fa 100%);
+  border-bottom: 1px solid #eef4fa;
+  color: #000000;
+  font-weight: bold;
+  padding-top: 6px;
+}
+
+/* Sub-aba azul ativa (estilo aba "music (86)") */
+.tab-sub-active {
+  background: linear-gradient(to bottom, #639ace 0%, #3b73a8 100%);
+  border: 1px solid #264d73;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 2px 8px;
+  font-size: 11.5px;
+}
+
+/* Tabelas de Resultados (Listas Listradas Azul-Gelo) */
+table {
+  width: 100%;
+  background-color: var(--swing-surface);
+  border: 1px solid var(--ocean-border);
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+th {
+  background: linear-gradient(to bottom, #ffffff 0%, #e1e6ec 100%);
+  border-right: 1px solid #b8c2cc;
+  border-bottom: 1px solid var(--ocean-border);
+  color: #000000;
+  font-weight: normal;
+  padding: 3px 6px;
+  text-align: left;
+}
+
+td {
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+tr:nth-child(even) td {
+  background-color: var(--swing-stripe);
+}
+
+tr:hover td {
+  background-color: var(--ocean-select);
+  color: var(--text-inverse);
+}
+
+/* Tooltip clássico amarelado */
+.tooltip-classic {
+  background-color: #ffffe1;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+  color: #000000;
+  font-size: 11.5px;
+  padding: 2px 5px;
+}
+
+/* Barra de Status Inferior (Conexão + Mini Player) */
+.status-bar {
+  background-color: var(--swing-bg);
+  border-top: 1px solid #aca899;
+  box-shadow: inset 0 1px 0 #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding: 4px 8px;
+}
+
+/* Listas e Código */
+ul,
+ol {
+  margin: 0 0 12px 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 3px;
+}
+
+pre,
+code {
+  background-color: var(--swing-surface);
+  border: 1px solid var(--ocean-border);
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 12px;
+}
+
+code {
+  padding: 1px 4px;
+}
+
+pre {
+  padding: 8px;
+  overflow-x: auto;
+}
