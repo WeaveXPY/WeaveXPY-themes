@@ -1,0 +1,413 @@
+/* ==========================================================================
+   SilverDesk Dark — Tema Dark Clássico Polido (Estética Desktop 2004–2008)
+   ========================================================================== */
+
+:root {
+  /* Superfícies e Fundos (Chumbo-Titânio Acetinado) */
+  --bg-desktop: #141517;
+  --bg-window: #1e2024;
+  --bg-surface: #17181b;
+  --bg-subtle: #282b30;
+
+  /* Textos */
+  --text-primary: #f0f2f5;
+  --text-secondary: #b6bcc6;
+  --text-muted: #7c838f;
+
+  /* Acentos Prata Polido e Titânio Luminoso */
+  --accent-primary: #717986;
+  --accent-hover: #a0a9b8;
+  --accent-soft: rgba(160, 169, 184, 0.18);
+  --accent-border: #8e97a6;
+
+  /* Bordas e Sombras */
+  --border-window: #3a3e47;
+  --border-control: #434852;
+  --border-subtle: #2d3037;
+  --shadow-window: 0 12px 32px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+  color-scheme: dark;
+}
+
+button:focus {
+  outline: none;
+}
+
+/* Reset e Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at top, #23262b 0%, var(--bg-desktop) 100%);
+  color: var(--text-primary);
+  font-family: "Segoe UI", "Lucida Grande", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* Moldura de Janela Desktop */
+.window {
+  background-color: var(--bg-window);
+  border: 1px solid var(--border-window);
+  border-radius: 7px;
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+/* Barra de Título com Brilho Metálico Escuro */
+h1 {
+  background: linear-gradient(
+    to bottom,
+    #3d414a 0%,
+    #2e3138 48%,
+    #24262c 52%,
+    #2b2e35 100%
+  );
+  border-bottom: 1px solid #101113;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: #e8ebef;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  margin: 0 0 16px 0;
+  padding: 9px 14px;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+h2 {
+  border-bottom: 1px solid #141517;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--accent-hover);
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 20px 0 10px 0;
+  padding-bottom: 5px;
+}
+
+h3 {
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 14px 0 6px 0;
+}
+
+p {
+  color: var(--text-secondary);
+  margin: 0 0 12px 0;
+}
+
+a {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #d1d6df;
+  text-decoration: underline;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #141517;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 16px 0;
+}
+
+/* Botões Táteis com Brilho Acetinado Escuro */
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(
+    to bottom,
+    #3d4149 0%,
+    #31343b 50%,
+    #272a30 51%,
+    #2e3138 100%
+  );
+  border: 1px solid var(--border-control);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--shadow-control);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 14px;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+  transition: all 0.14s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover {
+  background: linear-gradient(
+    to bottom,
+    #4a4f59 0%,
+    #3b3f47 50%,
+    #30333a 51%,
+    #383c45 100%
+  );
+  border-color: var(--accent-border);
+  color: #ffffff;
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+.btn:active {
+  background: linear-gradient(to bottom, #202226 0%, #2b2e34 100%);
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* Botão Primário (Titânio Polido) */
+button.primary,
+input[type="submit"],
+.btn-primary {
+  background: linear-gradient(
+    to bottom,
+    #7f8896 0%,
+    #5d6470 50%,
+    #4a5059 51%,
+    #555c66 100%
+  );
+  border-color: #363b42;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-control);
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+button.primary:hover,
+input[type="submit"]:hover,
+.btn-primary:hover {
+  background: linear-gradient(
+    to bottom,
+    #8e98a8 0%,
+    #6a7280 50%,
+    #565d68 51%,
+    #626a76 100%
+  );
+  border-color: #a0a9b8;
+  color: #ffffff;
+}
+
+button:disabled,
+input:disabled,
+.btn:disabled {
+  background: #212328;
+  border-color: #2f3238;
+  box-shadow: none;
+  color: #5e636e;
+  cursor: not-allowed;
+  text-shadow: none;
+}
+
+/* Campos de Formulário em Baixo Relevo */
+label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-top-color: #101113;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-hover);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(160, 169, 184, 0.28);
+  outline: none;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+/* GroupBox / Painéis Internos */
+fieldset,
+.card {
+  background: linear-gradient(to bottom, #23262b 0%, #1b1d21 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-control);
+  margin: 0 0 16px 0;
+  padding: 14px 16px;
+}
+
+legend {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-control);
+  border-radius: 4px;
+  color: var(--accent-hover);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+/* Abas Estilo Fichário Polido */
+.tabs {
+  display: flex;
+  gap: 3px;
+  border-bottom: 1px solid var(--border-control);
+  margin-bottom: 16px;
+}
+
+.tab-item {
+  background: linear-gradient(to bottom, #282b30 0%, #202226 100%);
+  border: 1px solid var(--border-control);
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  margin-bottom: -1px;
+}
+
+.tab-item:hover {
+  background: linear-gradient(to bottom, #32363c 0%, #272a2f 100%);
+  color: var(--text-primary);
+}
+
+.tab-item.active {
+  background: var(--bg-window);
+  border-bottom: 1px solid var(--bg-window);
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+/* Tabelas Estilo ListView */
+table {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-radius: 5px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-control);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+th {
+  background: linear-gradient(to bottom, #31343b 0%, #24272c 100%);
+  border-bottom: 1px solid var(--border-control);
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  text-align: left;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  border-bottom: 1px solid #23262b;
+  padding: 7px 12px;
+}
+
+tr:nth-child(even) td {
+  background-color: #1a1c20;
+}
+
+tr:hover td {
+  background-color: var(--accent-soft);
+  color: #ffffff;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Barra de Status Inferior */
+.status-bar {
+  background: linear-gradient(to bottom, #282b30 0%, #1e2024 100%);
+  border-top: 1px solid var(--border-control);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  display: flex;
+  font-size: 12px;
+  gap: 12px;
+  padding: 5px 12px;
+}
+
+/* Listas e Código */
+ul,
+ol {
+  color: var(--text-secondary);
+  margin: 0 0 14px 0;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+pre,
+code {
+  background-color: #121315;
+  border: 1px solid var(--border-control);
+  border-radius: 4px;
+  color: #e0e3e8;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+}
+
+code {
+  padding: 2px 5px;
+}
+
+pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+button:focus {
+    outline: none;
+}
