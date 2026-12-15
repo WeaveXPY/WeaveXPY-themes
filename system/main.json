@@ -1,4 +1,4 @@
 {
-  "light" : "system-light",
-  "dark"  : "system-dark"
+  "light" : "system-light.css",
+  "dark"  : "system-dark.css"
 }
