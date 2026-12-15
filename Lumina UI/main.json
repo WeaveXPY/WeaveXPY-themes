@@ -1,5 +1,5 @@
 {
-  "light" : "lumina-ui-light",
-  "dark"  : "lumina-ui-dark",
-  "nordic" : "lumina-ui-nordic"
+  "light" : "lumina-ui-light.css",
+  "dark"  : "lumina-ui-dark.css",
+  "nordic" : "lumina-ui-nordic.css"
 }
