@@ -1,6 +1,6 @@
 {
-    "light" : "aquadesk-classic-light.css",
-    "dark"  : "aquadesk-classic-dark.css",
+    "light" : "aquadesk-classic-light-silver.css",
+    "dark"  : "aquadesk-classic-dark-silver.css",
 
     "esmerald-light" : "aquadesk-classic-light-esmerald.css",
     "esmerald-dark"  : "aquadesk-classic-dark-esmerald.css",
@@ -14,6 +14,6 @@
     "amber-light" : "aquadesk-classic-light-amber.css",
     "amber-dark"  : "aquadesk-classic-dark-amber.css",
 
-    "silver-light" : "aquadesk-classic-light-silver.css",
-    "silver-dark"  : "aquadesk-classic-dark-silver.css"
+    "diamond-light" : "aquadesk-classic-light.css",
+    "diamond-dark"  : "aquadesk-classic-dark.css"
 }
